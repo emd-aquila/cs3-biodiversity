@@ -1,0 +1,27 @@
+# Reproduce the meeting analyses without overwriting the production results.
+# From the repository root:
+# R_LIBS_USER="$PWD/predicts_modeling/.Rlib" Rscript predicts_modeling/run_meeting_followup.R
+args <- commandArgs(trailingOnly = TRUE)
+script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])
+setwd(dirname(normalizePath(script)))
+source("code/00_libraries.R")
+source("code/01_config.R")
+source("code/02_helpers.R")
+source("code/uncertainty_helpers.R")
+library(clubSandwich)
+library(estimability)
+setDTthreads(2)
+followup_dir <- file.path(output_dir, "06_meeting_followup")
+followup_cache <- file.path(tmp_dir, "meeting_followup")
+for (p in c(followup_dir, followup_cache)) dir.create(p, recursive = TRUE, showWarnings = FALSE)
+source("code/meeting_helpers.R")
+stage <- if (length(args)) args[1] else "all"
+if (stage %in% c("models", "all")) source("code/meeting_models.R")
+if (stage %in% c("analysis", "all")) source("code/meeting_analysis.R")
+if (stage %in% c("projection", "all")) source("code/meeting_projection.R")
+if (stage %in% c("core", "projection", "all")) source("code/meeting_core_summary.R")
+if (stage %in% c("figures", "all")) source("code/meeting_figures.R")
+if (stage %in% c("ecology", "all")) source("code/meeting_ecology.R")
+if (stage %in% c("literature", "all")) source("code/meeting_literature.R")
+if (stage %in% c("comparison_figures", "all")) source("code/meeting_comparison_figures.R")
+writeLines(capture.output(sessionInfo()), file.path(followup_dir, "session_info.txt"))

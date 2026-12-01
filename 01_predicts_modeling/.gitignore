@@ -1,0 +1,4 @@
+.Rlib/
+tmp/
+output/
+.DS_Store

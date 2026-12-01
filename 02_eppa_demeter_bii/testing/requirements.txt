@@ -1,0 +1,10 @@
+# Versions used for the updated Demeter delivery on Python 3.14.
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.1
+netCDF4==1.7.4
+geopandas==1.1.4
+shapely==2.1.2
+pyogrio==0.13.0
+pyproj==3.7.2
+pytest==9.1.1
