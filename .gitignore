@@ -85,6 +85,11 @@ lpd_hansen/output_python/
 
 # Old folder names
 00_old_code_archive
+/archive/
+
+# Scenario deliveries are distributed as GitHub Release assets.
+/00_land_allocation/*_Demeter_runs/lnd_area_proj_*/
+/00_land_allocation/EPPA_land_allocation/*.xlsx
 
 # Keep folder structure
 **/input/.gitkeep
