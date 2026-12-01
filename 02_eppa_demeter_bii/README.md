@@ -1,6 +1,8 @@
 # EPPA–Demeter biodiversity intactness projections
 
-The workflow reads the scenario runs from [00_land_allocation](../00_land_allocation).
+Download both scenario deliveries with `python3 00_land_allocation/download_demeter.py`.
+The [reproduction guide](../README.md) covers the shared spatial inputs and the
+PREDICTS fits needed for a fresh checkout.
 The updated Demeter runs with separate natural and managed classes are the default.
 Use `--delivery initial` to select the original runs. Both deliveries use the
 same [six-group PREDICTS coefficients](../01_predicts_modeling/output/15_balanced_bray_curtis/report.md).

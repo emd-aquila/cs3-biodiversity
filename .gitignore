@@ -98,3 +98,11 @@ lpd_hansen/output_python/
 
 # Versioned BII interface specifications; user-provided spatial inputs remain ignored.
 !bii_metric/input/crosswalks/*.csv
+
+# Boundary binaries are restored by 00_spatial_data/download_spatial.py.
+/00_spatial_data/aez/AEZ_shp_file.*
+/00_spatial_data/naturalearth_10m_countries/*.shp
+/00_spatial_data/naturalearth_10m_countries/*.shx
+/00_spatial_data/naturalearth_10m_countries/*.dbf
+/00_spatial_data/naturalearth_10m_countries/*.prj
+/00_spatial_data/naturalearth_10m_countries/*.cpg

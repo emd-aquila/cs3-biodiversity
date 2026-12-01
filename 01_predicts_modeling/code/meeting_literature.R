@@ -1,5 +1,5 @@
 inference<-fread(file.path(followup_dir,"global_response_coefficients.csv"))
-published<-as.data.table(jsonlite::fromJSON(file.path(input_dir,"literature/newbold2016_jaccard_api.json"))$result$records)
+published<-fread(file.path(input_dir,"literature/newbold2016_jaccard.csv"))
 published[,`:=`(newbold_composition=as.numeric(JaccardAB),
   pressure_class=c(Primary="primary_minimal",Secondary="secondary",Cropland="cropland",Pasture="pasture",Urban="urban")[LandUse])]
 ours<-inference[scope=="pooled"&component=="composition",.(pressure_class,

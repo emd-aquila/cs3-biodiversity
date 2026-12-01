@@ -6,17 +6,12 @@ suppressPackageStartupMessages(library(data.table))
 source("code/01_config.R")
 source("code/02_helpers.R")
 
-# Both PREDICTS workflows consume named site-by-taxon abundance vectors.
-archived <- new.env()
-sys.source(file.path(archived_bii_dir, "code", "02_helpers.R"), envir = archived)
-for (similarity in list(balanced_bray_similarity, archived$balanced_bray_similarity)) {
-  stopifnot(similarity(c(a = 10), c(b = 2)) == 0,
-            similarity(c(a = 10), c(a = 0)) == 0,
-            similarity(c(a = 0), c(a = 10)) == 0,
-            is.na(similarity(c(a = 0), c(a = 0))),
-            similarity(c(a = 10, b = 6), c(b = 2, a = 10)) == 1,
-            isTRUE(all.equal(similarity(c(a = 5, b = 8), c(c = 2, a = 3)), .6)))
-}
+stopifnot(balanced_bray_similarity(c(a = 10), c(b = 2)) == 0,
+          balanced_bray_similarity(c(a = 10), c(a = 0)) == 0,
+          balanced_bray_similarity(c(a = 0), c(a = 10)) == 0,
+          is.na(balanced_bray_similarity(c(a = 0), c(a = 0))),
+          balanced_bray_similarity(c(a = 10, b = 6), c(b = 2, a = 10)) == 1,
+          isTRUE(all.equal(balanced_bray_similarity(c(a = 5, b = 8), c(c = 2, a = 3)), .6)))
 
 pairs <- as.data.table(readRDS(composition_pairs_path))
 stopifnot(nrow(pairs) > 0L, all(pairs$similarity >= 0 & pairs$similarity <= 1))

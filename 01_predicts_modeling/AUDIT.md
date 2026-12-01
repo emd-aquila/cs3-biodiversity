@@ -23,7 +23,7 @@ coefficient exports from this folder.
 
 The PREDICTS source data and shared spatial layers are read from
 `00_biodiversity_data/` and `00_spatial_data/` at the repository root.
-The model-assessment scripts read LUH2 inputs under `archive/bii_hansen/`.
+The model-assessment scripts read LUH2 inputs under `00_spatial_data/luh2/`.
 
 ## Retained outputs
 
@@ -43,11 +43,6 @@ The six-group results are in `output/15_balanced_bray_curtis/`. Sampling coverag
 | `10_aez_r2_tables` | Geographic fit summaries |
 | `11_sampling_coverage` | Supporting sample sizes and geographic coverage |
 | `13_aez_pooled_coefficients` | Eight-study pooled AEZ response export and fit diagnostics |
-
-## Archived working files
-
-The [working-file archive](../archive/predicts_modeling_working_files/README.md)
-contains the fungal-filter audit, including the site-level abundance changes, and the interactive R history.
 
 ## Projection verification
 

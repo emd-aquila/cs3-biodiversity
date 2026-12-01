@@ -14,7 +14,7 @@ from .inputs import CELL_AREA_BY_ROW, LAT, LON, REPO, SHAPE, Stock
 SPATIAL = REPO / "00_spatial_data"
 AEZ_SHAPEFILE = SPATIAL / "aez" / "AEZ_shp_file.shp"
 COUNTRY_SHAPEFILE = SPATIAL / "naturalearth_10m_countries" / "ne_10m_admin_0_countries.shp"
-LUH2 = REPO / "archive" / "bii_hansen" / "input" / "luh2" / "raw" / "luh2_v2h_states_850-2015.nc"
+LUH2 = SPATIAL / "luh2" / "luh2_v2h_states_850-2015.nc"
 ZONES = tuple(f"AEZ{i}" for i in range(1, 19))
 UNASSIGNED = "Unassigned"
 CLASSES = ("primary_minimal", "primary_other", "secondary", "plantation", "cropland", "pasture", "urban")

@@ -11,7 +11,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 SITES = ROOT / "00_biodiversity_data/predicts/predicts_site_summaries_raw.csv"
-STATIC = ROOT / "archive/bii_hansen/input/luh2/raw/luh2_v2h_static_quarterdeg.nc"
+STATIC = ROOT / "00_spatial_data/luh2/luh2_v2h_static_quarterdeg.nc"
 COLUMNS = [
     "SSBS", "Source_ID", "SS", "Reference", "Site_name", "Predominant_land_use",
     "Use_intensity", "Habitat_as_described", "Sample_midpoint", "Coordinates_method",

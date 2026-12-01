@@ -1,6 +1,5 @@
 # Configuration for a PREDICTS-only, land-use-only BII workflow.
-# Paths intentionally point to shared source data and to archived historical
-# code/data; no EPPA or Demeter preparation is included here.
+# Shared inputs are installed by the download scripts in the data folders.
 
 bii_dir <- normalizePath(getwd(), winslash = "/", mustWork = TRUE)
 repo_root <- normalizePath(file.path(bii_dir, ".."), winslash = "/", mustWork = TRUE)
@@ -14,11 +13,10 @@ predicts_raw_path <- file.path(repo_root, "00_biodiversity_data", "predicts", "p
 aez_shapefile_path <- file.path(repo_root, "00_spatial_data", "aez", "AEZ_shp_file.shp")
 country_shapefile_path <- file.path(repo_root, "00_spatial_data", "naturalearth_10m_countries", "ne_10m_admin_0_countries.shp")
 
-# The historical BII implementation has been preserved rather than deleted.
-archived_bii_dir <- file.path(repo_root, "archive", "bii_hansen")
-luh2_historical_path <- file.path(archived_bii_dir, "input", "luh2", "raw", "luh2_v2h_states_850-2015.nc")
-luh2_future_path <- file.path(archived_bii_dir, "input", "luh2", "raw", "luh2_v2f_ssp245_states_2015-2100.nc")
-luh2_static_path <- file.path(archived_bii_dir, "input", "luh2", "raw", "luh2_v2h_static_quarterdeg.nc")
+luh2_dir <- file.path(repo_root, "00_spatial_data", "luh2")
+luh2_historical_path <- file.path(luh2_dir, "luh2_v2h_states_850-2015.nc")
+luh2_future_path <- file.path(luh2_dir, "luh2_v2f_ssp245_states_2015-2100.nc")
+luh2_static_path <- file.path(luh2_dir, "luh2_v2h_static_quarterdeg.nc")
 luh2_years <- c(2015L, 2030L)
 luh2_2030_scenario <- "SSP2-4.5 (LUH2 v2f MESSAGE-GLOBIOM)"
 

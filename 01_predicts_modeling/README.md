@@ -50,7 +50,7 @@ For residual diagnostics, AIC/BIC and R² interpretation, and AEZ/continent/taxo
 BII comparisons of global, eight-study and five-study coefficients for 2015 and
 2030, see the [fit and BII comparison report](output/15_balanced_bray_curtis/07_fit_and_bii_comparison/report.md).
 
-The earlier Hansen/OV BII implementation and its inputs are preserved in [the archive](../archive/bii_hansen/README.md).
+Install the shared inputs using the [reproduction instructions](../README.md) before running the model.
 
 Run the complete analysis from the repository root:
 

@@ -27,6 +27,7 @@ statsmodels
 
 # Data I/O and workflow utilities
 openpyxl
+python-docx
 requests
 certifi
 tqdm

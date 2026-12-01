@@ -70,7 +70,7 @@ For deliveries containing only snapshots, add `--snapshots-only`. This estimates
 
 ## The 2010 overlap
 
-The local historical source is `archive/bii_hansen/input/luh2/raw/luh2_v2h_states_850-2015.nc`. The testing input contains a 1.7 MB extract with the 2010 `primf`, `secdf`, `primn` and `secdn` layers, their coordinates, and the SHA-256 of the source file. The archive path is also used by other project workflows. The attachment ended before specifying a relocation destination, so the extract lives in `testing/input/`. The University of Maryland distributes the historical baseline as LUH2 v2h. [Release and download page](https://luh.umd.edu/data.shtml) · [Historical states NetCDF](https://luh.umd.edu/LUH2/LUH2_v2h/states.nc)
+The shared historical input is `00_spatial_data/luh2/luh2_v2h_states_850-2015.nc`. The command below builds the 2010 extract in `testing/input/` and records the source SHA-256. The University of Maryland distributes the historical baseline as LUH2 v2h. [Release and download page](https://luh.umd.edu/data.shtml) · [Historical states NetCDF](https://luh.umd.edu/LUH2/LUH2_v2h/states.nc)
 
 ```sh
 .venv/bin/python -m 02_eppa_demeter_bii.testing prepare-luh2
@@ -78,7 +78,7 @@ The local historical source is `archive/bii_hansen/input/luh2/raw/luh2_v2h_state
 .venv/bin/python -m 02_eppa_demeter_bii.testing prepare-luh2 --source /path/to/states.nc
 ```
 
-`run` prefers the extract, then the archived historical file. `--luh2 PATH` selects either explicitly. Only 2010 is read for the allocation. The calculations use the LUH2 definition of whole-cell state fractions. [LUH2 v2h documentation](https://luh.umd.edu/LUH2/LUH2_v2h_README.pdf)
+`run` prefers the extract, then the shared historical file. `--luh2 PATH` selects either explicitly. Only 2010 is read for the allocation. The calculations use the LUH2 definition of whole-cell state fractions. [LUH2 v2h documentation](https://luh.umd.edu/LUH2/LUH2_v2h_README.pdf)
 
 Four quarter-degree LUH2 cells nest inside each half-degree Demeter cell. For forest, the primary share is the sum of `subcell_area × primf` divided by the sum of `subcell_area × (primf + secdf)`. Grassland uses the analogous `primn` and `secdn` ratio. LUH2 nonforested natural vegetation serves as the grassland proxy. The calculation scales the ratios to the actual natural forest and grassland areas in each scenario's Demeter map. A half-degree tile can contain both labels. Their precise locations within the tile are unresolved.
 
